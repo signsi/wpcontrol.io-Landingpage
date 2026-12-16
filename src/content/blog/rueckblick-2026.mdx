@@ -1,0 +1,122 @@
+---
+title: "WPorbit 2026: was wir gebaut haben und was wir bewusst weglassen"
+seoTitle: "WPorbit 2026: Rückblick"
+description: "Von der Überwachung ohne Plugin bis Apple Container: was WPorbit 2026 neu gelernt hat, und zwei Dinge, die wir mit Absicht nicht bauen."
+date: 2026-12-15
+category: produkt
+tags: [wporbit, rückblick, produkt]
+author: patrick
+draft: false
+---
+
+<KeyTakeaways>
+
+- Seit August 2026 stehen 27 Einträge in der Änderungsliste, von Version 1.1.76 bis 1.24.0. Viele fassen mehrere Versionen zusammen.
+- Zwei Orte, zwei Aufgaben: Im **Dashboard** (Browser, dashboard.wporbit.ch) schaut das Team auf alle überwachten Sites. In der **App** (Mac) richtest du alles ein und arbeitest an den Projekten. Das Dashboard ändert nichts an einer Website.
+- Zwei Dinge bauen wir bewusst nicht: ein Plugin auf Kundenseiten und ein Passwort auf unserem Server. Alles andere richten wir danach aus.
+- Updates aus der Ferne sind geplant. Sie kommen nur unter denselben zwei Bedingungen, und wir nennen keinen Termin.
+- Stand: 15. Dezember 2026.
+
+</KeyTakeaways>
+
+Ein Jahresrückblick ist meistens eine Liste von Dingen, auf die man stolz ist. Dieser hier ist auch eine Liste von Dingen, die wir nicht gemacht haben, weil sie die falsche Abkürzung gewesen wären. Beides gehört zusammen: Was ein Produkt ist, zeigt sich an dem, was es nicht tut.
+
+Die Zahlen und Daten unten stammen aus unserer [Änderungsliste](/changelog). Sie ist die Quelle, nicht das Gedächtnis.
+
+## Zwei Orte: Dashboard und App
+
+Damit klar ist, wo was passiert: WPorbit besteht aus der **App** auf deinem Mac und dem **Team-Dashboard** im Browser. Eingerichtet wird immer in der App, denn nur dort liegen die Zugangsdaten. Das Dashboard liest nur, was die Überwachung meldet, und zeigt es dem ganzen Team. An den Websites selbst ändert es nichts.
+
+| | App (Mac) | Dashboard (Browser) |
+|---|---|---|
+| Wofür | Einrichten, entwickeln, holen und senden, sichern | Zustand aller Sites auf einen Blick |
+| Wer | Wer das Projekt bearbeitet | Alle Teammitglieder, Anmeldung per Link aus der E-Mail |
+| Zugangsdaten | Auf deinem Mac | Keine, der Server bekommt nur den Lesezugang |
+| Ändert Websites | Ja, mit Rückfrage | Nein |
+
+### Im Dashboard
+
+Das Dashboard kam mit Version 1.8.0 am 24. September. Die Anleitung [Das Team-Dashboard nutzen](/anleitungen/wartung/team-dashboard-nutzen) beschreibt alles im Detail. Das ist der Stand:
+
+<Details title="Übersicht des Teams" open>
+
+- **Zustandsbalken und Tabelle:** Alle überwachten Projekte, die dringendsten oben. Der Balken filtert nach Down, SSL kritisch, Pflege nötig, Unbekannt und OK.
+- **Spalten:** offene Updates, WordPress- und PHP-Version, SSL-Ablauf, Antwortzeit, Verfügbarkeit der letzten 30 Tage, Performance- und Barrierefreiheits-Wert, Alter des Inventars.
+- **Teamweite Seiten:** Alarme, Änderungen, Plugins & Themes über alle Projekte (auch als CSV) und Benachrichtigungen an den Team-Kanal.
+
+</Details>
+
+<Details title="Pro Projekt: die Tabs">
+
+- **Übersicht, Änderungen:** anstehende Updates (mit Hinweis, wenn eines eine Lücke schliesst) und was sich auf der Seite geändert hat, ein neuer Administrator steht hervorgehoben.
+- **Plugins, Themes, Umgebung:** Versionen und Status, Datenbank, Domain mit Ablauf, Nameserver und Hoster.
+- **Erreichbarkeit:** Verfügbarkeit über 30 und 90 Tage, Antwortzeit, Ausfälle mit Dauer und Grund. Hier startest du auch ein Wartungsfenster.
+- **Mail** (seit 1.13.0): SPF, DMARC und DKIM und ein täglicher Test, ob die Seite noch Mails versendet.
+- **Performance und Barrierefreiheit:** Werte von Google PageSpeed samt Verlauf. Der Barrierefreiheits-Check ersetzt keine Prüfung nach WCAG.
+- **Sicherheit:** bekannte Lücken in WordPress, Plugins und Themes und Hinweise zu Debug-Modus, Cron, Auto-Updates und Administratoren. Der Abgleich der Lücken ist Teil des bezahlten Plans.
+- **PHP der Website** (seit 1.20.0): Das Dashboard zeigt die PHP-Version, mit der die Website läuft, nicht die der Kommandozeile.
+
+</Details>
+
+### In der App
+
+Alles, was etwas einrichtet oder verändert, passiert in der App.
+
+<Details title="Überwachung und Wartung einrichten" open>
+
+- **Überwachung einschalten…** (1.8.0): im Kontextmenü eines Team-Projekts. Die App richtet den Lesezugang per SSH ein und erklärt vorher, was auf dem Server passiert. Geht das nicht, überwacht sie nur von aussen.
+- **Lesezugang neu einrichten…:** nötig, damit neue Prüfungen wirken, etwa Mailtest und PHP der Website. Die App zeigt auch, wenn ein Lesezugang erneuert werden sollte.
+- **Wartung…** (1.10.0): ein, zwei oder vier Stunden, ohne Ausfall-Alarm. Eine laufende Wartung beendest du dort auch wieder. (Im Dashboard geht das ebenfalls.)
+
+</Details>
+
+<Details title="Entwickeln, holen und senden">
+
+- **Tabellen-Präfix** (1.14.x): drei Wege, wenn lokal und Server nicht zusammenpassen.
+- **Holen und Senden** (1.15.0 bis 1.24.0): schneller, mit Fortschritt und ehrlicher Restzeit. Rückfrage bei der `wp-config.php` auf Hostern wie Metanet (1.17.0).
+- **PHP- und WordPress-Version wechseln:** pro Projekt mit vorheriger Sicherung.
+
+</Details>
+
+<Details title="Claude Code und die lokale Umgebung">
+
+- **Claude Code im Projekt** (1.15.0): in einer vom Rest des Macs getrennten Umgebung. Dazu kommen SSH-Schlüssel pro Git-Host und «MailHog öffnen» (1.24.0).
+- **Start ohne Homebrew** (1.23.0), **Apple Container statt Colima** (1.24.0, braucht macOS 26): nichts mehr zu installieren, schnellerer Start.
+- **Schutz des Macs vor Containern:** gilt seit 1.24.0 auch über IPv6.
+
+</Details>
+
+<Details title="Team und Sicherheit">
+
+- **Macs im Team bestätigen sich mit einem Code** (1.17.0). Ändert jemand im Team einen Server, zeigt die App alt und neu und fragt zuerst.
+- **Zugangsdaten im Schlüsselbund** (1.23.0), **Sicherheits-Release** mit mehreren Härtungen (1.16.0).
+
+</Details>
+
+## Zwei Dinge, die wir bewusst nicht bauen
+
+**Erstens: ein Plugin auf Kundenseiten.** Mit einem Plugin liesse sich vieles einfacher bauen, aber jedes Plugin ist Angriffsfläche. Wer viele Kundenseiten betreut, sollte nicht auf jeder eine zusätzliche Tür haben, deren Schloss von uns abhängt.
+
+**Zweitens: ein Passwort auf unserem Server.** Viele Dienste speichern einen Zugang mit vollen Rechten, um später im Namen der Nutzer:innen handeln zu können. Das ist bequem, und es macht den Anbieter selbst zum lohnenden Ziel. WPorbit speichert keine Zugangsdaten zu deinen Kundenservern bei uns. Die Prüfungen laufen mit einem Lesezugang, den du einrichtest und jederzeit erneuern oder entziehen kannst.
+
+Beides kostet etwas: Wir sind bei manchen Funktionen langsamer als Anbieter, die diese Abkürzung nehmen. Wir halten das für richtig.
+
+## Was als Nächstes kommt
+
+Updates aus der Ferne sind geplant. Wir wissen, dass sich Agenturen das wünschen: Zeit sparen bei vielen Sites, besonders bei Wartungsverträgen. Sie kommen aber nur unter denselben zwei Bedingungen, also ohne Plugin auf der Kundenseite und ohne Passwort beim Server. Ein Termin steht nicht fest, und wir nennen keinen, bevor es einen gibt. Mehr dazu, sobald die Entscheidung gefallen ist, wie es konkret aussieht.
+
+Alles andere ist in Arbeit oder in Planung, aber nicht versprochen. Auch das gehört zu einem ehrlichen Rückblick: Was wir hier nicht aufzählen, ist nicht zugesagt.
+
+## Was wir gelernt haben
+
+Drei Dinge, die wir in diesem Jahr deutlicher gesehen haben als vorher:
+
+1. **Zuerst die Reihenfolge, dann das Werkzeug.** Viele Wartungsprobleme sind Prozessprobleme: kein Inventar, kein Staging, kein Rückweg. Ein Werkzeug hilft nur, wenn der Ablauf davor steht. Darum schreiben wir auf diesem Blog mehr über Abläufe als über Funktionen.
+2. **Von Hand testen, bevor etwas rausgeht.** Wir testen jede Version vor dem Release mit Testprojekten, und ein Teil davon bleibt Handarbeit. Fehler, die nur ein Mensch beim Durchklicken findet, gibt es genug.
+3. **Klein anfangen.** Viele unserer Versionen sind klein. Das ist Absicht. Ein Release mit einer Änderung lässt sich leichter prüfen und zurücknehmen als eines mit zwanzig.
+
+## Der Anfang für nächste Woche
+
+Wenn du dieses Jahr eines für deine Kundenprojekte tun willst: Schreib auf, welche Zugänge zu deinen Sites wo gespeichert sind und wer sie lesen kann. Das ist die Frage, die wir uns bei jeder Funktion stellen, und sie lohnt sich auch ohne WPorbit. Mehr Praxis zur Überwachung steht in der [Anleitung zum Einschalten der Überwachung](/anleitungen/wartung/ueberwachung-einschalten).
+
+Wir wünschen dir ruhige Feiertage. Wenn du dich vorbereiten willst: Die [Checkliste vor den Ferien](/blog/checkliste-vor-den-ferien) hilft dir dabei.

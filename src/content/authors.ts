@@ -11,6 +11,7 @@ export const authors: Record<string, Author> = {
     key: 'patrick',
     name: 'Patrick Williner',
     role: 'Geschäftsführer, WPorbit',
+    avatar: '/team/patrick.webp',
     bio: 'Gründer und Geschäftsführer der viwiv GmbH in Rotkreuz, die WPorbit entwickelt.',
   },
   team: {

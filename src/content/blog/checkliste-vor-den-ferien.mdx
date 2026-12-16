@@ -1,0 +1,99 @@
+---
+title: "Vor den Ferien: die Checkliste, damit über die Feiertage nichts ausfällt"
+seoTitle: "Checkliste vor den Ferien für Websites"
+description: "Funktionsupdates einfrieren, Sicherheitsupdates nie: die Checkliste für Agenturen vor Weihnachten mit Fristen, Pikett, Kundeninfo und Restore-Test."
+date: 2026-12-15
+category: wartung
+tags: [wartung, prozesse, ferien]
+author: patrick
+draft: false
+---
+
+<KeyTakeaways>
+
+- Die meisten Ausfälle über die Feiertage haben eine Ursache, die du vorher sehen konntest: ein Funktionsupdate am letzten Arbeitstag, ein liegengebliebenes Sicherheitsupdate, ein ablaufendes Zertifikat, niemand mit Zugang.
+- Fünf Dinge reichen: Funktionsupdates einfrieren (Sicherheitsupdates nie), Fristen bis Ende Januar prüfen, Pikett und Kontaktliste, Kund:innen informieren, bei den wichtigsten drei Projekten einen Restore testen.
+- Mit „nicht erreichbar“ ist niemandem gedient. Sag vorher, wann du wieder da bist und was in der Zwischenzeit passiert.
+- Stand: 15. Dezember 2026.
+
+</KeyTakeaways>
+
+Es ist der 27. Dezember, kurz nach zehn. Du sitzt bei der Familie, das Handy summt. Ein Kunde schreibt: „Unser Shop zeigt einen Fehler.“ Du weisst nicht, ob gestern jemand ein Plugin aktualisiert hat. Der Zugang zum Hoster liegt in einem Passwortmanager, den nur eine Kollegin öffnen kann, und die ist bis zum 6. Januar im Ausland.
+
+Fast nichts davon ist Pech. Es sind Lücken in der Vorbereitung, und die schliesst du in einem halben Tag. Diese Checkliste ist die Reihenfolge dafür.
+
+## 1. Funktionsupdates einfrieren, Sicherheitsupdates nicht
+
+Die Regel hat zwei Hälften. **Funktionsupdates** (neue Versionen, Umbauten, Versionssprünge) werden nach einem festen Datum nicht mehr eingespielt. Ein solches Update am 23. Dezember hat nur Nachteile: Wenn es hakt, hast du keine Zeit zu reagieren und keine Kundin, die es noch am selben Tag abnimmt.
+
+**Sicherheitsupdates gehen sofort durch**, auch am 24. Dezember und auch in den Ferien. Eine bekannte Lücke wird nicht seltener ausgenutzt, weil Feiertage sind, eher im Gegenteil: Angreifer rechnen damit, dass niemand hinschaut. Wer ein Sicherheitsupdate bis Januar liegen lässt, nimmt das Risiko eines Hacks in Kauf, nur um sich ein mögliches Update-Problem zu ersparen. Das ist die schlechtere Wette.
+
+Konkret:
+
+- Lege das Datum für den Funktionsfreeze fest und teile es dem Team mit. Wenn du diese Woche erst anfängst, ist heute oder morgen das Datum.
+- Lass automatische Sicherheitsupdates eingeschaltet. WordPress spielt kleine Sicherheitsversionen des Cores standardmässig selbst ein, und für Plugins kannst du automatische Updates wählen, wo du dem Hersteller vertraust. Schalte sie nicht ab, nur weil Ferien sind.
+- Wenn es in den Ferien ein Sicherheitsupdate gibt, muss jemand es einspielen und danach die Site kurz ansehen. Das ist die Aufgabe der Pikett-Person aus Punkt 3.
+- Mach für Sites mit offenem Funktionsupdate eine Notiz mit Datum: „Versionssprung steht aus, geplant für den 7. Januar“. So weisst du im Januar, wo du anfängst.
+
+<Callout variant="tipp" title="Die Ausnahme gehört in den Plan, nicht in den Bauch">
+Schreib auf, wer ein Sicherheitsupdate in den Ferien einspielt und was zu prüfen ist, bevor die Person „fertig“ meldet: Startseite, Login, ein Formular, bei Shops die Kasse. Sonst entscheidet am 28. Dezember jemand nach Gefühl, ob es warten kann.
+</Callout>
+
+## 2. Fristen bis Ende Januar prüfen
+
+Was zwischen Weihnachten und Dreikönig abläuft, merkt niemand, bis es abgelaufen ist. Schau für jedes Projekt auf vier Dinge:
+
+| Frist | Wo du sie findest | Wenn sie knapp ist |
+|---|---|---|
+| SSL-Zertifikat | Hoster-Panel oder Überwachung | Erneuern, bevor du gehst. Prüfen, ob die automatische Erneuerung wirklich läuft. |
+| Domain | Registrar | Verlängern oder die automatische Verlängerung prüfen. Wer zahlt? |
+| Premium-Lizenzen | Plugin- und Theme-Konten | Lizenzablauf bedeutet meist: keine Updates mehr, nicht: Seite kaputt. Trotzdem bewusst verlängern. |
+| Hosting-Paket | Hoster-Rechnung | Ablaufdatum und Zahlungsart prüfen. Eine abgelaufene Kreditkarte stellt Sites ab. |
+
+In WPorbit zeigt die Projektliste im [Team-Dashboard](/anleitungen/wartung/team-dashboard-nutzen) die Tage bis zum Ablauf des SSL-Zertifikats. Domain-Ablauf und Lizenzen sind dort nicht drin, die brauchen weiterhin eine eigene Liste.
+
+## 3. Pikett und Kontaktliste
+
+Du brauchst keinen 24-Stunden-Dienst. Du brauchst eine Antwort auf diese Fragen, aufgeschrieben und für alle im Team erreichbar:
+
+1. Wer schaut zwischen den Jahren nach? Mit Namen, mit Datum, auch bei „nur kurz“.
+2. Wie erreicht man die Person, und was passiert, wenn sie nicht antwortet?
+3. Was darf sie ohne Rückfrage tun? Zum Beispiel ein Plugin abschalten, ein Backup einspielen, den Hoster anrufen.
+4. Wo liegen die Zugänge, und kommt die Vertretung daran?
+5. Wen ruft sie beim Hoster an, und mit welcher Kundennummer?
+
+Die fünfte Frage vergisst man am häufigsten. Der Hoster-Support fragt nach Kundennummer, Vertragsinhaber und manchmal einem Sicherheitswort. Wenn nur eine Person das weiss, ist das dein Engpass.
+
+Wenn du Alarme nutzt: Prüfe, dass sie an einen Team-Kanal gehen und nicht nur an eine einzelne Person. Im Dashboard legst du fest, wohin Alarme gehen: an den Team-Kanal (Slack oder eine Team-Adresse) und an deine eigenen. Wenn du Wartungsarbeiten planst, setzt du ein Wartungsfenster, dann löst die Arbeit keinen Ausfall-Alarm aus.
+
+## 4. Kund:innen informieren
+
+Eine kurze Nachricht an alle Kund:innen spart dir im Januar viele Rückfragen. Sie braucht vier Angaben: Wann bist du nicht da, wer ist erreichbar, was gilt als Notfall, und wie meldet man ihn.
+
+> Guten Tag [Name]
+>
+> Wir sind vom 24. Dezember bis und mit 4. Januar eingeschränkt erreichbar. Geplante Änderungen an Ihrer Website machen wir davor oder ab dem 5. Januar. Sicherheitsupdates spielen wir auch in dieser Zeit sofort ein.
+>
+> Wenn Ihre Website nicht erreichbar ist oder Sie etwas Verdächtiges sehen, schreiben Sie an [Adresse] mit dem Betreff „Notfall“. Wir schauen täglich ein Mal nach und melden uns am selben Tag.
+>
+> Freundliche Grüsse
+
+Das Versprechen muss stimmen. Schreibe „täglich“ nur, wenn es jemand tatsächlich tut.
+
+## 5. Restore testen, bei den wichtigsten drei
+
+Ein Backup, das du nie eingespielt hast, ist eine Annahme. Nimm die drei Projekte, bei denen ein Ausfall am meisten kostet (meist ein Shop, ein Buchungssystem, die Site mit dem grössten Kunden), und spiele die letzte Sicherung auf einer Kopie ein.
+
+Prüfe dabei drei Dinge:
+
+- Die Sicherung ist vollständig: Datenbank und Dateien, und die Grösse passt ungefähr zur Site.
+- Die Kopie läuft: Startseite, Login, ein Formular, bei Shops ein Testkauf im Testmodus.
+- Du weisst, wie lange es gedauert hat. Diese Zeit sagst du dem Kunden, wenn er fragt, wie schnell du eine Site zurückbringst.
+
+Wie du in WPorbit eine Sicherung erstellst, steht in der [Anleitung zu Backups](/anleitungen/wartung/backups-erstellen). Wichtig: Ein Volume-Abbild kannst du in der App nicht wiederherstellen, das spielst du von Hand zurück. Für den Alltag nimmst du die Sicherung mit „Backup erstellen…“.
+
+## Der Anfang für nächste Woche
+
+Nimm eine Stunde und gehe die fünf Punkte mit einem Blatt Papier durch: Freeze-Datum, Fristen, Pikett, Nachricht an die Kundschaft, Restore bei einem Projekt. Wenn du heute nur eines schaffst, mach den Restore. Er zeigt dir als Einziges, ob dein Plan im Ernstfall hält.
+
+Wenn du viele Projekte betreust: WPorbit zeigt dir im Dashboard den Zustand aller überwachten Sites auf einen Blick und schickt Alarme an den Team-Kanal. Es ersetzt die Kontaktliste nicht, aber du siehst am Morgen des 27. Dezember sofort, ob etwas wirklich brennt oder nur eine Kundin nervös ist.

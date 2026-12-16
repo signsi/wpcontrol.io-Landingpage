@@ -1,0 +1,121 @@
+---
+title: "WordPress 7.2 ist da: was sich ändert und wie du 30 Kundenprojekte sauber umstellst"
+seoTitle: "WordPress 7.2: Update-Plan"
+description: "WordPress 7.2 „Vince“ ist seit dem 8. Dezember draussen. Was neu ist, was für Agenturen zählt und in welcher Reihenfolge du Kundenprojekte aktualisierst."
+date: 2026-12-15
+category: wartung
+tags: [wordpress, updates, wartung]
+author: patrick
+draft: false
+---
+
+<KeyTakeaways>
+
+- WordPress 7.2 „Vince“ ist am 8. Dezember 2026 erschienen. Die letzte Version der 7.1er-Reihe ist 7.1.5 vom 18. November.
+- Neu sind unter anderem ein schnelleres Backend (Skripte und Stile laden einzeln statt gebündelt), Bildverarbeitung im Browser auch in der Mediathek, mehr Gestaltung über Global Styles und das neue Standard-Theme „Ipsum“.
+- Für Agenturen zählt weniger die Funktionsliste als die Reihenfolge: Sicherung, eine Testsite, Staging, dann die Masse. Ein grosses Release am Jahresende ist kein Grund, am 23. Dezember live zu gehen.
+- Dieser Beitrag stützt sich auf die Angaben von wordpress.org. Wir haben noch nicht jede Funktion mit Kundenprojekten durchgespielt, und wo etwas nicht belegt ist, steht es nicht drin.
+- Stand: 15. Dezember 2026.
+
+</KeyTakeaways>
+
+Es ist Dienstagmorgen, eine Woche vor den Ferien. Im Backend von drei Sites steht „WordPress 7.2 ist verfügbar“, ein Kunde schreibt „Soll ich da draufklicken?“, und bei zwei Projekten ist automatisches Aktualisieren des Cores eingeschaltet, ohne dass du dich erinnerst, wann und warum.
+
+Dieser Beitrag hilft dir bei der Frage, was in 7.2 steckt, was davon dich betrifft, und wie du die Umstellung planst, ohne dass sie dir die letzte Arbeitswoche des Jahres frisst.
+
+## Was ist neu?
+
+Die Angaben stammen von der [Seite zu WordPress 7.2](https://wordpress.org/download/releases/7-2/) auf wordpress.org. Die Version heisst „Vince“, nach dem Pianisten Vince Guaraldi, und ist nach der [Ankündigung](https://wordpress.org/news/2026/12/) am 8. Dezember 2026 erschienen.
+
+| Bereich | Was sich ändert |
+|---|---|
+| Backend | Skripte und Stylesheets laden einzeln statt in grossen gebündelten Dateien. WordPress lädt ausserdem die wahrscheinlich nächste Seite vorab. |
+| Medien | Bilder werden im Browser verkleinert, komprimiert und umgewandelt. Das gilt jetzt auch für die Mediathek. |
+| Editor | Global Styles gestalten Eingabefelder, Auswahllisten und Buttons. Dazu kommen Verläufe auf Text, Textschatten, ein Galerie-Raster und Duotone-Voreinstellungen im Editor. Fehlermeldungen lassen sich aufklappen und kopieren. |
+| Zusammenarbeit | „Notes“ bekommen Emoji-Reaktionen. |
+| Entwickeln | Eigene Blockeinstellungen können auf die Bildschirmbreite reagieren, also an jedem Breakpoint anders aussehen. |
+| Barrierefreiheit | Klarerer Tastaturfokus im Windows-Kontrastmodus, bessere Tastaturbedienung der Admin-Leiste, Metaboxen lassen sich nicht mehr versehentlich verschieben, wenn man das abschaltet. |
+| Theme | „Ipsum“ ist das neue Standard-Theme. |
+
+Die Seite nennt auch Zahlen zum Release: mehr als doppelt so viele Commits wie 7.1 und über 800 Mitwirkende. Das sagt dir etwas über den Umfang, aber nichts über das Risiko für deine Sites.
+
+Ein Hinweis zur Sorgfalt: Zu den Mindestanforderungen (PHP, Datenbank) und zu Änderungen für Plugin-Entwickler konnten wir auf der Release-Seite nichts finden. Schau dafür in die [Entwicklerhinweise](https://make.wordpress.org/core/) des Core-Teams, bevor du Plugins mit eigenem Code anpasst, und prüfe die [Anforderungen](https://wordpress.org/about/requirements/) vor dem ersten Update.
+
+## Was davon betrifft dich im Betrieb?
+
+Bei einem Release dieser Grösse lohnt es sich, nicht die Feature-Liste zu lesen, sondern zu fragen, wo bei euch etwas anders aussehen oder anders laufen kann.
+
+- **Das Backend lädt anders.** Wenn Skripte einzeln statt gebündelt kommen, ändert sich, was ein Plugin im Admin einhängt. Sites mit vielen Backend-Erweiterungen, eigenen Admin-Skripten oder einem Caching-Plugin im Backend sind die ersten, die du anschaust.
+- **Global Styles reichen weiter.** Wenn ein Block-Theme Formulare und Buttons bisher selbst gestaltet, kann sich die Darstellung ändern, sobald die neuen Stilfelder greifen. Das siehst du nur im Browser, nicht im Log.
+- **Bilder werden im Browser verarbeitet.** Wenn dein Kunde im Backend Bilder hochlädt, läuft ein Teil der Arbeit auf seinem Gerät. Prüfe mit einem echten Upload, dass Bildgrössen, Formate und Dateinamen so herauskommen, wie dein Theme sie erwartet.
+- **Das neue Theme interessiert dich nur, wenn du es brauchst.** WordPress setzt bei bestehenden Sites kein Theme um. Ein neues Standard-Theme ist für Neuinstallationen gedacht.
+
+<Callout variant="tipp" title="Nicht überstürzen, aber auch nicht liegen lassen">
+Die letzte Ausgabe der 7.1er-Reihe ist 7.1.5 vom 18. November (nach dem [Release-Archiv](https://wordpress.org/download/releases/)). Ob und wie lange 7.1 noch Sicherheitsupdates bekommt, haben wir nicht belegt. Plane den Wechsel darum ein, auch wenn er nicht diese Woche passiert.
+</Callout>
+
+## Der Plan für viele Projekte
+
+Das Muster ist dasselbe wie bei jedem grösseren Update. Es lohnt sich, weil es den Aufwand klein hält, wenn etwas schiefgeht.
+
+<Steps>
+
+<Step title="Inventar">
+
+Liste pro Site: WordPress-Version, Theme, Plugins mit Auto-Update, Hoster, und wer im Notfall zurückstellen darf. Sites mit automatischem Core-Update wechseln eventuell schon von allein.
+
+</Step>
+
+<Step title="Eine Testsite lokal">
+
+Nimm das Projekt mit der durchschnittlichsten Mischung, kopiere es auf deinen Rechner und stelle dort WordPress auf 7.2. Bei WPorbit geht das im Dialog „PHP- und WordPress-Version“, das Projekt wird dabei vorher gesichert ([Anleitung](/anleitungen/entwicklung/php-und-wordpress-version-wechseln)).
+
+</Step>
+
+<Step title="Durchklicken und Log lesen">
+
+`WP_DEBUG` und `WP_DEBUG_LOG` einschalten. Dann Startseite, ein Beitrag, Formular, Suche, Medien hochladen und das Backend durchklicken. Danach das Log lesen, nicht nur die Seite ansehen.
+
+</Step>
+
+<Step title="Staging">
+
+Beim Hoster auf einer Kopie aktualisieren und mit dem Kunden zusammen die zwei, drei Seiten ansehen, die ihm wichtig sind.
+
+</Step>
+
+<Step title="Live in kleinen Gruppen">
+
+Nicht alle dreissig am selben Nachmittag. Beginne mit den Sites, die du am besten kennst, und warte einen Tag, bevor die nächste Gruppe folgt.
+
+</Step>
+
+</Steps>
+
+## Und kurz vor den Ferien?
+
+Das ist die eigentliche Frage. Gemeint ist der Versionssprung auf 7.2. Sicherheitsupdates, auch für Plugins und für kleine WordPress-Versionen, gehören nicht in diese Abwägung: Die spielst du sofort ein, auch in den Ferien. Ein Versionssprung am 22. Dezember bedeutet, dass du an Weihnachten erreichbar sein musst, falls etwas hakt. Zwei Wege sind vertretbar:
+
+1. **Jetzt testen, im Januar ausrollen.** Du prüfst 7.2 auf einer lokalen Kopie, schreibst auf, was auffällt, und stellst die Kundenprojekte in der ersten Januarwoche um.
+2. **Nur dort umstellen, wo es sich lohnt.** Sites, die du in den Ferien ohnehin im Auge hast oder die kaum Plugins nutzen, kannst du früher aktualisieren. Alles mit Shop, Mitgliederbereich oder vielen Plugins wartet.
+
+Wichtig ist, dass du es bewusst entscheidest und dem Kunden sagst, wann was passiert. „Wir stellen im Januar um“ ist eine klare Antwort. „Ich habe es vergessen“ ist keine.
+
+## Wenn eine Site nach dem Update spinnt
+
+Die häufigsten Ursachen sind bekannt:
+
+| Symptom | Erste Vermutung | Was du tust |
+|---|---|---|
+| Backend lädt langsam oder leer | Ein Plugin hängt Skripte ungewöhnlich ein | Plugins einzeln abschalten, Browser-Konsole lesen |
+| Formulare oder Buttons sehen anders aus | Global Styles greifen neu | Theme-Einstellungen und eigenes CSS prüfen |
+| Bildgrössen stimmen nicht | Neue Verarbeitung im Browser | Mit einem Testbild vergleichen, Einstellungen unter „Medien“ prüfen |
+| Weisse Seite | PHP-Fehler in einem Plugin | Log lesen, Plugin aktualisieren oder ersetzen |
+
+Hast du vor dem Update gesichert, ist der Rückweg kurz. Hast du es nicht, wird aus „kurz zurückstellen“ ein Nachmittag.
+
+## Der Anfang für nächste Woche
+
+Wähle ein Projekt, das für den Rest typisch ist, und stelle es lokal auf WordPress 7.2. Klicke es durch, lies das Log und schreibe drei Sätze auf: Was lief, was nicht, und welche Sites du zuerst anfasst. Mit diesen drei Sätzen weisst du, ob du vor oder nach den Ferien umstellst.
+
+Wenn du viele Projekte betreust: WPorbit lässt dich ein lokales Projekt mit einem Dialog auf eine andere Version stellen. Das ersetzt das Durchklicken nicht, aber es nimmt dir die Vorbereitung ab: Das Projekt wird vorher gesichert, und der Wechsel ist ein Dialog statt einer Bastelei.

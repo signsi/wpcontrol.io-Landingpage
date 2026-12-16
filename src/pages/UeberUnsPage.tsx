@@ -69,7 +69,6 @@ export default function UeberUnsPage() {
 
       <section className="border-b border-line bg-raised px-6 py-16">
         <div className="reveal-up grid max-w-[52rem] gap-8 md:grid-cols-[auto_1fr] md:items-start">
-          {/* TODO Patrick: Porträt als public/team/patrick.webp ablegen (quadratisch, mind. 400 px) und in src/content/authors.ts bei patrick `avatar: '/team/patrick.webp'` eintragen. Bis dahin stehen die Initialen da. */}
           <AuthorAvatar author={authors.patrick} size={112} />
           <div>
             <p className="mb-3 text-[0.67rem] font-bold uppercase tracking-[0.13em] text-accent">

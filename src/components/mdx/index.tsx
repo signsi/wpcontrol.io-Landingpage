@@ -1,5 +1,6 @@
 import Callout from './Callout'
 import CodeBlock from './CodeBlock'
+import Details from './Details'
 import { Step, Steps } from './Steps'
 import { KeyTakeaways, MdxImage, MdxLink, MdxTable } from './primitives'
 
@@ -13,6 +14,7 @@ export const mdxComponents = {
   table: MdxTable,
   img: MdxImage,
   Callout,
+  Details,
   Steps,
   Step,
   KeyTakeaways,
