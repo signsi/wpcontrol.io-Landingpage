@@ -1,0 +1,199 @@
+---
+title: "Die erste Stunde nach einem Hack: ein Notfallplan für kleine Agenturen"
+seoTitle: "Notfallplan: erste Stunde nach einem Hack"
+description: "Sonntag, 21 Uhr: die Website leitet auf ein Casino um. Was du in der ersten Stunde tust, wen du informierst und was du auf keinen Fall tust."
+date: 2026-12-15
+category: sicherheit
+tags: [sicherheit, notfall, prozesse]
+author: patrick
+draft: false
+---
+
+<KeyTakeaways>
+
+- Typische Anzeichen sind neue Administratoren, PHP-Dateien in `uploads`, unbekannte Plugins, fremde Anwendungspasswörter und unerklärliche Serverlast. Die Liste dazu steht gleich am Anfang.
+- In der ersten Stunde geht es nicht ums Aufräumen. Es geht darum, Beweise zu sichern, die Site einzudämmen und die Zugänge zu erneuern.
+- Wer zuerst löscht und neu installiert, weiss danach nicht mehr, wie der Angreifer reingekommen ist, und hat die Lücke vermutlich noch offen.
+- Erneuere nicht nur das WordPress-Passwort: auch Hoster, FTP/SSH, Datenbank, API-Schlüssel und die Schlüssel in der `wp-config.php`.
+- Bei Personendaten kann eine Meldepflicht an den EDÖB bestehen. Entscheide das mit der Kundschaft, nicht allein.
+- Mit einer Seite Notfallkarte und einer fertigen Textvorlage für die Kundin bist du in der ersten Stunde ruhiger.
+- Stand: 15. Dezember 2026. Wir sind keine Juristen, die Hinweise zur Meldepflicht ersetzen keine Rechtsberatung.
+
+</KeyTakeaways>
+
+Sonntag, 21 Uhr. Die Kundin schickt einen Screenshot: Ihre Website leitet auf ein Online-Casino um. Sie schreibt „Was ist das?!“ und gleich danach „Wann ist das wieder weg?“.
+
+Der Reflex ist, sofort zu handeln: das Plugin löschen, das alles verursacht haben muss, WordPress neu installieren, das Passwort ändern. Das fühlt sich richtig an und ist in den meisten Fällen der Fehler. Dieser Beitrag ist der Plan für die ersten 60 Minuten, damit du nicht im Reflex entscheidest.
+
+## Woran du eine kompromittierte Seite erkennst
+
+Nicht jeder Hack sieht aus wie ein Casino-Redirect. Viele bleiben wochenlang unbemerkt, weil die Seite normal aussieht. Diese Anzeichen sind typisch, in vier Gruppen geordnet. Ein einzelnes beweist noch nichts, mehrere zusammen sind ein klarer Fall.
+
+<Details title="Benutzer und Zugänge (3)" open>
+
+| Symptom | Wo du schaust |
+|---|---|
+| **Neue Benutzer, vor allem Administratoren,** die niemand angelegt hat | Benutzerliste in WordPress, oder `wp user list --role=administrator`. Achte auf Namen, die harmlos klingen („support“, „wp-admin2“), und auf ein Registrierungsdatum, das zu keinem Projekt passt. |
+| **Anwendungspasswörter**, die niemand erstellt hat | Im Benutzerprofil unter „Anwendungspasswörter“. Damit kommt man ohne normales Login über die REST-API an, und es überlebt eine Passwortänderung. Bei jedem Administrator prüfen und unbekannte widerrufen. |
+| **Zugänge, die abgelaufen sein sollten,** oder Logins zu ungewöhnlichen Zeiten | Zugriffslogs: Logins von fremden Ländern, viele Fehlversuche, dann ein Erfolg. |
+
+</Details>
+
+<Details title="Dateien und Code (5)">
+
+| Symptom | Wo du schaust |
+|---|---|
+| **Fremde Dateien in `wp-content/uploads`**, besonders PHP-Dateien | In diesem Ordner liegen Bilder und Dokumente, keine ausführbaren Skripte. Eine `.php`-Datei dort ist fast immer verdächtig: `find wp-content/uploads -name "*.php"`. Auch Dateien mit doppelter Endung oder zufälligem Namen. |
+| **Plugins, die du nicht installiert hast**, oder Plugins im Ordner `mu-plugins` | Pluginliste und der Ordner `wp-content/mu-plugins` (dort geladene Plugins erscheinen nicht in der normalen Liste). Auch Plugins, die es im Verzeichnis nicht gibt oder die plötzlich anders heissen. |
+| **Veränderte Core-, Plugin- oder Theme-Dateien** | `wp core verify-checksums` und `wp plugin verify-checksums --all` vergleichen die Dateien mit den Originalen. Dateien mit neuem Änderungsdatum ohne Update sind verdächtig. |
+| **Veränderte `.htaccess` oder `wp-config.php`** | Neue Umleitungsregeln, Code am Anfang oder Ende der Datei, geänderte Zugangsdaten. |
+| **Unbekannte geplante Aufgaben** | `wp cron event list` zeigt Aufgaben, die niemand eingerichtet hat. Sie laden oft Schadcode nach, nachdem du ihn gelöscht hast. |
+
+</Details>
+
+<Details title="Verhalten der Seite (3)">
+
+| Symptom | Wo du schaust |
+|---|---|
+| **Umleitungen, die nur manche sehen** | Nur mobile Besucher, nur Besucher aus der Google-Suche, nur beim ersten Besuch. Die Betreiberin sieht nichts, weil der Angriff Eingeloggte auslässt. Teste im privaten Fenster und über das Handy. |
+| **Fremde Inhalte in Suchergebnissen** | Suche bei Google nach `site:deine-domain.ch`. Unbekannte Seiten mit Pharma-, Casino- oder fremdsprachigen Texten sind ein klares Zeichen. |
+| **Warnungen von aussen** | Eine Meldung von Google („Diese Website wurde möglicherweise gehackt“), vom Hoster, von Mail-Anbietern (eure Mails landen im Spam) oder Hinweise von Kund:innen. |
+
+</Details>
+
+<Details title="Server und Warnungen von aussen (1)">
+
+| Symptom | Wo du schaust |
+|---|---|
+| **Hohe Serverlast oder Traffic ohne erkennbaren Grund** | Auslastung und Zugriffe im Hosting-Panel. Typisch sind Mail-Versand, Spam-Seiten, Krypto-Miner oder ein Bot, der andere Seiten angreift. Bei Shared Hosting meldet sich oft zuerst der Hoster. |
+
+</Details>
+
+<Callout variant="hinweis" title="Ein Scan ersetzt das Hinschauen nicht">
+Sicherheits-Scanner finden bekannte Muster. Neue Administratoren, veränderte Dateien und fremde Anwendungspasswörter findest du nur, wenn du sie mit einem Soll-Zustand vergleichst. Darum lohnt sich ein Inventar, das regelmässig festhält, was auf der Seite liegt.
+</Callout>
+
+WPorbit prüft für Sites mit Lesezugang unter anderem `.htaccess`, Dateirechte, Debug-Einstellungen und neue Administratoren und zeigt Änderungen im Dashboard nach Tagen gruppiert. Das ist eine Hilfe für die erste Frage („seit wann?“), keine vollständige Untersuchung. Anwendungspasswörter, Dateien in `uploads` und die Serverlast prüfst du weiterhin selbst.
+
+## Die erste Stunde im Überblick
+
+| Zeit | Ziel |
+|---|---|
+| Minute 0 bis 10 | Beweise sichern, nichts löschen |
+| Minute 10 bis 20 | Eindämmen: Site vom Netz, unnötige Zugänge sperren |
+| Minute 20 bis 40 | Alle Zugänge erneuern |
+| Minute 40 bis 50 | Informieren: Kundin, Hoster, bei Personendaten die Meldepflicht klären |
+| Minute 50 bis 60 | Sauber wiederherstellen, aktualisieren, Ursache suchen |
+
+## Schritt für Schritt
+
+<Steps>
+
+<Step title="Minute 0 bis 10: Beweise sichern">
+
+Bevor du etwas löschst, brauchst du eine Kopie des Zustands, so wie er jetzt ist. Ohne sie kannst du später nicht sagen, was passiert ist, und im Streitfall nichts belegen.
+
+Sichere, in dieser Reihenfolge:
+
+1. **Screenshots** von dem, was die Kundin sieht, mit Datum und Uhrzeit.
+2. **Dateien:** eine Kopie des ganzen Webverzeichnisses, auch wenn es verseucht ist. Packe sie in ein Archiv und lege sie ab, wo sie niemand ausführen kann, nicht im Webroot.
+3. **Datenbank:** ein vollständiger Export.
+4. **Logs:** Zugriffs- und Fehlerlogs des Servers, soweit der Hoster sie hergibt. Viele Hoster behalten sie nur wenige Tage.
+5. **Notizen:** wer wann was gesehen hat, und was du bisher getan hast. Schreib mit, während du arbeitest, nicht danach.
+
+<Callout variant="achtung" title="Nicht sofort neu installieren">
+Eine frische Installation sieht sauber aus, aber der Angreifer ist vielleicht mit einem gestohlenen Passwort oder einer Lücke in einem anderen Konto gekommen. Dann ist er am nächsten Tag wieder da. Erst die Ursache, dann der Neustart.
+</Callout>
+
+</Step>
+
+<Step title="Minute 10 bis 20: Eindämmen">
+
+Ziel ist, dass die Site keinen weiteren Schaden anrichtet, ohne dass Beweise verschwinden.
+
+- Setze die Website in einen Wartungsmodus oder nimm sie vom Netz. Beim Hoster geht das oft mit einer `.htaccess`-Sperre oder dem Abschalten der Domain-Zuordnung. Bei Redirect-Angriffen sieht jeder Besucher sonst weiter das Casino, und Suchmaschinen merken es sich.
+- Sperre die Zugänge, die du nicht brauchst: Benutzer, die nicht du bist, FTP-Konten, SSH-Schlüssel, die keiner kennt.
+- Bei einem Shop: Zahlungen abschalten, bis klar ist, was passiert ist.
+
+Wenn du die Site mit WPorbit überwachst, hilft der Blick auf die Zeitleiste: Dort siehst du nach Tagen gruppiert, was sich laut Inventar geändert hat, und ein neuer Administrator steht einzeln und hervorgehoben da. Das beantwortet die Frage „seit wann?“ oft schneller als der Server selbst. Die Zeitleiste zeigt aber nur, was das Inventar erfasst. Sie ersetzt eine Untersuchung der Dateien nicht.
+
+</Step>
+
+<Step title="Minute 20 bis 40: Zugänge erneuern">
+
+Ein Hack ist selten nur eine Seite. Wer in WordPress ist, hat oft mehr gesehen, als er sollte. Erneuere darum alles, was auf dem Server lag oder von dort erreichbar war:
+
+| Zugang | Was du tust |
+|---|---|
+| WordPress-Administrator:innen | Passwörter ändern, unbekannte Konten löschen, alle Sitzungen beenden |
+| Hosting-Panel | Passwort ändern, Zwei-Faktor einschalten, Zugriffe prüfen |
+| FTP und SSH | Passwörter ändern, Schlüssel ersetzen, nicht mehr benutzte Konten löschen |
+| Datenbank | Passwort ändern und in der `wp-config.php` nachziehen |
+| Schlüssel und Salts in der `wp-config.php` | Neue Werte setzen, damit alle bestehenden Logins ungültig werden |
+| API-Schlüssel und Dienstkonten | Mail-Versand, Zahlungsanbieter, Karten, CRM: dort neue Schlüssel erzeugen und die alten widerrufen |
+
+Eine Faustregel: Alles, was in Dateien oder in der Datenbank der Site stand, gilt als bekannt. Die Passwörter, die du aus dem Passwortmanager einträgst, sind neue Passwörter, nicht „geändert um eine Ziffer“.
+
+</Step>
+
+<Step title="Minute 40 bis 50: Informieren">
+
+Die Kundin weiss es schon. Dazu kommen je nach Fall:
+
+- **Der Hoster.** Er kann Logs liefern, Konten sperren und weiss oft, ob andere Kunden auf demselben Server betroffen sind.
+- **Betroffene Personen**, wenn Daten abgeflossen sein könnten.
+- **Der EDÖB**, wenn Personendaten betroffen sind. Nach dem Schweizer Datenschutzgesetz (Art. 24, [revDSG](https://www.fedlex.admin.ch/eli/cc/2022/491/de)) müssen Verantwortliche eine Verletzung der Datensicherheit, die voraussichtlich zu einem hohen Risiko für die betroffenen Personen führt, so rasch wie möglich melden. Gemeldet wird über das [Portal des EDÖB](https://databreach.edoeb.admin.ch). Verantwortlich ist in der Regel nicht die Agentur, sondern die Kundin, deren Website es ist. Du hilfst ihr bei der Einschätzung und beim Formular.
+- **Das BACS**, die Meldestelle für Cybervorfälle des Bundes. Melden darfst du dort freiwillig über das [Meldeportal](https://www.report.ncsc.admin.ch). Eine Meldepflicht gilt nach Angaben des Portals ab dem 1. April 2025 für kritische Infrastrukturen.
+
+Ob ein „hohes Risiko“ vorliegt, ist keine Rechenaufgabe. Ein Casino-Redirect auf einer Visitenkarten-Website ohne Formular ist etwas anderes als ein Shop mit Kundendaten. Wenn du unsicher bist, frage eine Fachperson, bevor du einen Entscheid triffst.
+
+</Step>
+
+<Step title="Minute 50 bis 60: Wiederherstellen und Ursache suchen">
+
+Jetzt, und erst jetzt, geht es ans Aufräumen.
+
+1. **Saubere Basis:** Nimm eine Sicherung vom Zeitpunkt vor dem Vorfall. Wenn du nicht weisst, wann es begann, geh weiter zurück, als dir lieb ist.
+2. **Alles aktualisieren,** bevor die Site wieder ans Netz geht: Core, Plugins, Themes. Dein Wissen über die Lücke ist noch nicht vollständig, aber ein veraltetes Plugin ist der häufigste Weg hinein.
+3. **Ursache suchen:** Zugriffslogs auf verdächtige Anfragen, Dateien mit neuem Änderungsdatum, Plugins ohne Updates, Benutzer ohne Besitzer. Meist findest du die Stelle, nicht immer.
+4. **Erst dann ans Netz,** und die ersten Tage genauer hinschauen.
+
+Ein Backup ist dabei nur so gut wie sein Zeitpunkt. Wer erst heute feststellt, dass die letzte saubere Sicherung drei Monate alt ist, hat ein anderes Problem als den Hack. Wie du sicherst, steht in der [Anleitung zu Backups](/anleitungen/wartung/backups-erstellen).
+
+</Step>
+</Steps>
+
+## Die Nachricht an die Kundin
+
+Sie braucht in der ersten Stunde keine Erklärung, sondern drei Dinge: dass du dran bist, was sie in der Zwischenzeit tun oder lassen soll, und wann sie wieder von dir hört. Das Wichtigste daran ist der Zeitpunkt: „morgen bis 10 Uhr“ ist ein Versprechen, das du halten kannst, „so schnell wie möglich“ ist keines.
+
+<Details title="Textvorlage anzeigen">
+
+> Guten Abend [Name]
+>
+> Danke für den Screenshot. Wir haben das Problem bestätigt und die Website vom Netz genommen, damit sie nicht weiter besucht werden kann. Wir sichern jetzt den Stand, damit wir herausfinden, wie es dazu kam, und ändern die Zugangsdaten.
+>
+> Bitte ändern Sie in der Zwischenzeit Ihr Passwort für das Backend und alle, die Sie auch an anderer Stelle verwenden. Schicken Sie uns keine Passwörter per Mail.
+>
+> Wir melden uns morgen bis 10 Uhr mit dem Stand. Wenn Kundendaten betroffen sein könnten, besprechen wir mit Ihnen auch, ob eine Meldung nötig ist.
+>
+> Freundliche Grüsse
+
+</Details>
+
+## Die Notfallkarte
+
+Drucke diese Liste aus und lege sie dorthin, wo du sie in der Nacht findest:
+
+1. Beweise sichern: Screenshots, Dateien, Datenbank, Logs.
+2. Eindämmen: Wartungsmodus oder offline, Zahlungen aus.
+3. Zugänge erneuern: WordPress, Hoster, FTP/SSH, Datenbank, Salts, API-Schlüssel.
+4. Informieren: Kundin, Hoster, bei Personendaten die Meldepflicht klären.
+5. Sauber wiederherstellen, aktualisieren, Ursache suchen.
+6. Nach einer Woche zurückschauen: Was hat gefehlt? (Das ist ein Postmortem.)
+
+## Der Anfang für nächste Woche
+
+Lege jetzt, nicht im Ernstfall, drei Dinge an: eine Notfallkarte mit den Schritten oben, eine Liste mit den Kontaktdaten der Hoster samt Kundennummern und eine Textvorlage für die Kundin. Und prüfe bei einem wichtigen Projekt, dass du eine Sicherung hast, die älter ist als eine Woche und sich einspielen lässt.
+
+Wenn du viele Projekte betreust: WPorbit zeigt dir Änderungen pro Tag und hebt neue Administratoren hervor, und eine lokale Sicherung kannst du als saubere Basis nutzen. Es ersetzt den Plan nicht. Wie du dich vor den Feiertagen vorbereitest, steht in der [Checkliste vor den Ferien](/blog/checkliste-vor-den-ferien).
