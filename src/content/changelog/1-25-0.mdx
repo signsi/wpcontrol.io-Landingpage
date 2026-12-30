@@ -1,0 +1,23 @@
+---
+version: "1.25.0"
+date: 2026-12-10
+title: "Team-Sicht, Server sichern, Projekte nach Kunde gruppieren"
+type: release
+highlights:
+  - "Team-Sicht: alle geteilten Projekte auf einen Blick, mit der passenden Aktion"
+  - "Eine Kopie der Live-Seite mit einem Klick auf den Mac sichern"
+  - "Fehler nennen ihre Quelle: Server, PHP, Datenbank oder Übertragung"
+draft: false
+---
+
+- **Team-Sicht:** Alle geteilten Projekte auf einen Blick: ob sie auf diesem Mac schon verknüpft sind, nur im Team liegen oder dein Mac sie nicht lesen kann. Dazu die Aktion, die gerade Sinn ergibt.
+- **Server sichern:** Eine Kopie der Live-Seite (Datenbank, Plugins, Uploads, Themes) auf den Mac laden, bevor du etwas anfasst. Server und lokales Projekt bleiben unverändert.
+- **Gruppieren:** Die Seitenleiste ordnet sich nach Tag oder Kunde, Gruppen lassen sich einklappen. Ein Projekt kann mehrere Tags haben.
+- **phpMyAdmin ohne Anmeldung:** **Datenbank öffnen** meldet dich direkt an, mit einem Token, das nur für diesen Klick und 60 Sekunden gilt.
+- **VS Code startet schneller:** Der VS Code Server bleibt pro Projekt im Container erhalten.
+- **Neu von Remote aufsetzen:** Ein Projekt lokal zurücksetzen und frisch vom Server laden, mit Sicherung vorher und klarer Ansage, was lokal verloren ginge.
+- **1Password als SSH-Agent:** In den Einstellungen wählst du, ob deine SSH-Schlüssel aus dem Agenten des Macs oder aus 1Password kommen.
+- **Fehler nennen ihre Quelle:** Die Meldung sagt, an welcher Schicht es hakt und wer zuständig ist, statt den Rohtext des Servers zu zeigen.
+- **Sicherheit:** Zugangsdaten liegen im Data-Protection-Schlüsselbund. Vorhandene Einträge übernimmt WPorbit beim ersten Start.
+
+WPorbit 1.25 braucht macOS 26 oder neuer. Beim ersten Start erneuert WPorbit den Dienst der Container-Laufzeit; laufende Projekte danach einmal neu starten.
