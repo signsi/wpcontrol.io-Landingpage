@@ -5,7 +5,7 @@ import CTABand from '../components/CTABand'
 import BrowserFrame from '../components/cloud/BrowserFrame'
 import { breadcrumbLd } from '../lib/jsonld'
 
-const crumbs = [{ label: 'Neu in 1.25', path: '/neu' }]
+const crumbs = [{ label: 'Neu in 1.26', path: '/neu' }]
 
 interface Item {
   title: string
@@ -13,39 +13,24 @@ interface Item {
   tag?: string
 }
 
-/** Neuerungen der App (Mac). Quelle: Release-Notes 1.25.0. */
+/** Neuerungen der App (Mac). Quelle: Release-Notes 1.26.0. */
 const appItems: Item[] = [
   {
-    title: 'Team-Sicht',
-    detail: 'Alle geteilten Projekte auf einen Blick: ob sie auf diesem Mac schon verknüpft sind, nur im Team liegen oder dein Mac sie nicht lesen kann. Mit der Aktion, die gerade Sinn ergibt.',
+    title: 'MCP-Server',
+    detail: 'KI-Assistenten können deine Projekte und Aktionen in WPorbit nutzen. Eine Liste zeigt, welche Aktionen verfügbar sind.',
   },
   {
-    title: 'Server sichern',
-    detail: 'Eine Kopie der Live-Seite auf deinen Mac laden (Datenbank, Plugins, Uploads, Themes), bevor du etwas anfasst. Server und lokales Projekt bleiben unverändert.',
+    title: 'Plugins aus dem Assistenten aktualisieren',
+    detail: 'Die Aktion «Plugins aktualisieren» kennt jetzt auch Eltern-Themes und Drop-ins.',
   },
   {
-    title: 'Projekte nach Kunde oder Tag gruppieren',
-    detail: 'Die Seitenleiste ordnet sich nach Tag oder Kunde, Gruppen lassen sich einklappen. Ein Projekt kann mehrere Tags haben.',
+    title: 'Härtungsprofil «Standard»',
+    tag: 'Erster Teil',
+    detail: 'Die App liest den Härtungszustand einer Website. Änderungen daran folgen in einer späteren Version.',
   },
   {
-    title: 'phpMyAdmin ohne Anmeldung',
-    detail: '«Datenbank öffnen» meldet dich direkt an, mit einem Token, das nur für diesen Klick und 60 Sekunden gilt.',
-  },
-  {
-    title: 'VS Code startet schneller',
-    detail: 'Der VS Code Server bleibt pro Projekt im Container erhalten und wird nicht nach jeder Neuanlage von vorn geladen.',
-  },
-  {
-    title: 'Neu von Remote aufsetzen',
-    detail: 'Ein Projekt lokal zurücksetzen und frisch vom Server laden, mit Sicherung vorher und klarer Ansage, was lokal verloren ginge.',
-  },
-  {
-    title: '1Password als SSH-Agent',
-    detail: 'Wähle in den Einstellungen, ob deine SSH-Schlüssel aus dem Agenten des Macs oder aus 1Password kommen.',
-  },
-  {
-    title: 'Fehler nennen ihre Quelle',
-    detail: 'Server, PHP, Datenbank, Übertragung: Die Meldung sagt, an welcher Schicht es hakt und wer zuständig ist, statt den Rohtext des Servers zu zeigen.',
+    title: 'Auto-Updates im Blick',
+    detail: 'Der Server-Agent zeigt, wer auf dem Server wirklich über Auto-Updates entscheidet. Dafür den Lesezugang des Kunden-Servers einmal erneuern.',
   },
 ]
 
@@ -106,17 +91,17 @@ export default function NeuPage() {
   return (
     <>
       <Seo
-        title="Neu in WPorbit 1.25: Team-Sicht und Berichte"
-        description="WPorbit 1.25: Team-Sicht, Server-Backup, gruppierte Projekte und klarere Fehler. Im Dashboard neu: Suche & Traffic, Monatsbericht, Kunden-Link."
+        title="Neu in WPorbit 1.26: MCP-Server und Auto-Updates im Blick"
+        description="WPorbit 1.26: MCP-Server für KI-Assistenten, Plugin-Updates aus dem Assistenten und Auto-Updates im Blick. Im Dashboard: Suche & Traffic, Monatsbericht, Kunden-Link."
         path="/neu"
         image="/og/default.jpg"
         jsonLd={breadcrumbLd(crumbs)}
       />
 
       <PageHero
-        kicker="Version 1.25"
-        title={<>Dein Team im Blick.<br />Deine Kunden auch.</>}
-        lead="Die App zeigt jetzt alle geteilten Projekte auf einen Blick und sichert Live-Seiten mit einem Klick. Das Team-Dashboard erzählt zusätzlich, wie die Seiten in der Suche laufen, und schreibt den Monatsbericht für deine Kunden."
+        kicker="Version 1.26"
+        title={<>Dein Assistent kann mitarbeiten.<br />Du behältst den Überblick.</>}
+        lead="Über den MCP-Server nutzen KI-Assistenten deine Projekte und Aktionen in WPorbit, auch für Plugin-Updates. Der Server-Agent zeigt, wer über Auto-Updates entscheidet. Das Team-Dashboard erzählt zusätzlich, wie die Seiten in der Suche laufen, und schreibt den Monatsbericht für deine Kunden."
         crumbs={crumbs}
         actions={
           <>
@@ -142,8 +127,8 @@ export default function NeuPage() {
       <section className="border-b border-line px-6 py-16">
         <SectionHead
           kicker="Die App"
-          title="Weniger suchen, weniger klicken, weniger Überraschungen"
-          lead="Für alle, die viele Projekte betreuen: schneller finden, sicher sichern, Fehler verstehen."
+          title="Der Assistent arbeitet mit, WPorbit zeigt, was passiert"
+          lead="Für alle, die viele Projekte betreuen: Aufgaben an einen Assistenten geben und dabei wissen, wer auf dem Server entscheidet."
         />
         <ItemList items={appItems} />
       </section>
@@ -185,12 +170,12 @@ export default function NeuPage() {
 
       <section className="border-b border-line bg-raised px-6 py-12">
         <p className="max-w-[62ch] text-[0.9rem] leading-[1.7] text-secondary">
-          <strong className="text-primary">Update:</strong> Die App aktualisiert sich selbst. WPorbit 1.25 braucht macOS 26 oder neuer. Beim ersten Start erneuert WPorbit den Dienst der Container-Laufzeit; laufende Projekte danach einmal neu starten.
+          <strong className="text-primary">Update:</strong> Die App aktualisiert sich selbst. WPorbit 1.26 braucht macOS 26 oder neuer. Für die Anzeige der Auto-Updates den Lesezugang eines Kunden-Servers einmal erneuern.
         </p>
       </section>
 
       <CTABand
-        title="Probiere 1.25 mit deinem Team"
+        title="Probiere 1.26 mit deinem Team"
         text="10 Tage gratis, ohne Kreditkarte. Die App für den Mac, das Dashboard dazu, Server in der Schweiz."
         secondary={{ label: 'Cloud ansehen', to: '/cloud' }}
       />
